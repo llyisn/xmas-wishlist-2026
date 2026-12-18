@@ -18,6 +18,7 @@ const Illustration = () => {
   //to position username/login btn
   const imageRef = useRef(null);
   const [userButtonPosition, setUserButtonPosition] = useState(null);
+  const [showCreatorBtn, setShowCreatorBtn] = useState(false);
 
   //[{slug, name, is_reserved_by_me}]
   const [reservations, setReservations] = useState([]);
@@ -231,7 +232,10 @@ const Illustration = () => {
           {/* SIGN IN FORM */}
           {showRegistration && (
             <RegistrationForm
-              onClose={() => setShowRegistration(false)}
+              onClose={() => {
+                setShowRegistration(false);
+                setShowCreatorBtn(false);
+              }}
               onLoginSuccess={async () => {
                 await refreshUser();
                 await loginCallback?.();
@@ -258,6 +262,7 @@ const Illustration = () => {
             onClick={() => {
               if (!isLoggedIn && viewMode !== "creator") {
                 setShowRegistration((prev) => !prev);
+                setShowCreatorBtn((prev) => !prev);
               } else {
                 setShowLogout((prev) => !prev);
               }
@@ -298,14 +303,19 @@ const Illustration = () => {
           {viewMode === "visitor" && !isLoggedIn && (
             <button
               type="button"
-              className="ui-button mt-2 text-left hover:underline
-                  invisible opacity-0
+              className={`ui-button mt-2 text-left hover:underline
+                  ${
+                    showCreatorBtn
+                      ? "visible opacity-100 pointer-events-auto"
+                      : "invisible opacity-0 pointer-events-none"
+                  }
                   transition-all duration-200 ease-in-out
                   group-hover:visible group-hover:opacity-100
-                  pointer-events-none group-hover:pointer-events-auto"
+                  group-hover:pointer-events-auto`}
               onClick={() => {
                 chooseMode("creator");
                 setShowRegistration(false);
+                setShowCreatorBtn(false);
               }}
             >
               switch to creator
