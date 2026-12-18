@@ -197,6 +197,7 @@ const Illustration = () => {
               ? []
               : reservations.map((item) => item.slug)
           }
+          // reservedItems={[]}
         />
 
         <AnimatePresence>
@@ -223,7 +224,7 @@ const Illustration = () => {
               }
               onRequestLogin={handleRequestLogin}
               refreshReservations={refreshReservations}
-              isCreator={viewMode === 'creator'}
+              isCreator={viewMode === "creator"}
             />
           )}
 
@@ -245,7 +246,7 @@ const Illustration = () => {
       {/* USERNAME BUTTON */}
       {userButtonPosition && (
         <div
-          className="absolute z-30 flex flex-col text-sm"
+          className="absolute z-30 flex flex-col text-sm group"
           style={{
             left: userButtonPosition.left,
             top: userButtonPosition.top,
@@ -284,13 +285,30 @@ const Illustration = () => {
           {viewMode === "creator" && showLogout && (
             <button
               type="button"
-              className="ui-button hover:underline"
+              className="ui-button hover:underline mt-2"
               onClick={() => {
                 chooseMode("visitor");
                 setShowLogout(false);
               }}
             >
               switch to visitor
+            </button>
+          )}
+
+          {viewMode === "visitor" && !isLoggedIn && (
+            <button
+              type="button"
+              className="ui-button mt-2 text-left hover:underline
+                  invisible opacity-0
+                  transition-all duration-200 ease-in-out
+                  group-hover:visible group-hover:opacity-100
+                  pointer-events-none group-hover:pointer-events-auto"
+              onClick={() => {
+                chooseMode("creator");
+                setShowRegistration(false);
+              }}
+            >
+              switch to creator
             </button>
           )}
         </div>
