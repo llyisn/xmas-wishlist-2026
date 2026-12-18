@@ -129,11 +129,11 @@ const ItemModal = ({
           <p className="ui-text whitespace-pre-line">{data.description}</p>
 
           <hr className="my-3"/>
-          <p>links:</p>
+          <p className="ui-text">links:</p>
           {data.links?.map((link, index) => (
             <>
-            {index + 1}. 
-            <a key={index} href={link} target="_blank" rel="external norefferer" className="text-purple-950 underline cursor-pointer break-all">
+            <span className="ui-text">{index + 1}. </span>
+            <a key={index} href={link} target="_blank" rel="external norefferer" className="ui-text text-purple-950 underline cursor-pointer break-all">
               {link}
             </a>
             <br/>
