@@ -9,6 +9,7 @@ const ItemModal = ({
   refreshReservations,
   isReserved,
   isReservedByMe,
+  isCreator
 }) => {
   const dragControls = useDragControls();
 
@@ -19,6 +20,8 @@ const ItemModal = ({
   }
 
   async function handleReserve() {
+    if (isCreator) return;
+
     const {
       data: { user },
       error,
@@ -82,7 +85,7 @@ const ItemModal = ({
             <p className="ui-heading">{data.name}</p>
           </div>
 
-          {!isReserved && (
+          {!isCreator && !isReserved && (
             <button
               type="button"
               className="ui-button border bg-gray-300/40 hover:bg-gray-400/40 transition duration-150 ease-linear px-2 rounded cursor-pointer"
@@ -92,7 +95,7 @@ const ItemModal = ({
             </button>
           )}
 
-          {isReserved && !isReservedByMe && (
+          {!isCreator && isReserved && !isReservedByMe && (
             <button
               type="button"
               className="ui-button border bg-gray-300/40 px-2 rounded cursor-pointer"
@@ -101,7 +104,7 @@ const ItemModal = ({
             </button>
           )}
 
-          {isReserved && isReservedByMe && (
+          {!isCreator && isReserved && isReservedByMe && (
             <button
               type="button"
               className="ui-button border bg-gray-300/40 hover:bg-gray-400/40 transition duration-150 ease-linear px-2 rounded cursor-pointer"

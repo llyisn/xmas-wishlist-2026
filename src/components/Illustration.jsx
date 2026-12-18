@@ -223,6 +223,7 @@ const Illustration = () => {
               }
               onRequestLogin={handleRequestLogin}
               refreshReservations={refreshReservations}
+              isCreator={viewMode === 'creator'}
             />
           )}
 
