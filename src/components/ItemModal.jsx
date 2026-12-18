@@ -124,6 +124,22 @@ const ItemModal = ({
         <p className="ui-text mt-2">description:</p>
         <div className="flex-1 overflow-y-auto">
           <p className="ui-text whitespace-pre-line">{data.description}</p>
+
+          <hr className="my-3"/>
+          <p>links:</p>
+          {data.links?.map((link, index) => (
+            <>
+            {index + 1}. 
+            <a key={index} href={link} target="_blank" rel="external norefferer" className="text-purple-950 underline cursor-pointer break-all">
+              {link}
+            </a>
+            <br/>
+            <br/>
+            </>
+            
+           
+          ))}
+
         </div>
       </motion.div>
     </motion.div>
